@@ -4,6 +4,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta http-equiv="X-UA-Compatible" CONTENT="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="js/theme.js"></script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-41JZ6X4N12"></script>
@@ -47,8 +48,13 @@ MathJax = {
 <body style='font-family: "Comic Sans MS", "Comic Sans";'>
 
 <header>
-    <p style="text-align: right" class="pheader">
-        <i class="bi bi-globe"></i> <a href="index_ja.html"><font size="3">Japanese </font></a>
+    <p class="pheader">
+        <button class="theme-toggle" type="button" hidden
+            data-dark-label="Switch to dark mode" data-light-label="Switch to light mode">
+            <span class="theme-toggle-moon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-sun" aria-hidden="true">☀&#xFE0E;</span>
+        </button>
+        <span class="language-switch"><i class="bi bi-globe" aria-hidden="true"></i> <a href="index_ja.html">Japanese</a></span>
     </p>
 </header>
 

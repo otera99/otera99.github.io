@@ -1,6 +1,8 @@
-<html>
+<html lang="ja">
 
 <head>
+<meta charset="UTF-8">
+<script src="js/theme.js"></script>
 <script>
 MathJax = {
     tex: {
@@ -42,7 +44,6 @@ MathJax = {
 
 <title>寺尾 樹哉 (Tatsuya Terao)</title>
 <link href="css/style.css" rel="stylesheet" media="all">
-<meta charset="UTF-8">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
 </head>
 
@@ -61,8 +62,13 @@ MathJax = {
 <body style='font-family: "Comic Sans MS", "Mamelon"'>
 
 <header>
-    <p style="text-align: right" class="pheader">
-        <i class="bi bi-globe"></i> <a href="index.html"><font size="3">English  </font></a>
+    <p class="pheader">
+        <button class="theme-toggle" type="button" hidden
+            data-dark-label="ダークモードに切り替える" data-light-label="ライトモードに切り替える">
+            <span class="theme-toggle-moon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-sun" aria-hidden="true">☀&#xFE0E;</span>
+        </button>
+        <span class="language-switch"><i class="bi bi-globe" aria-hidden="true"></i> <a href="index.html" lang="en">English</a></span>
     </p>
 </header>
 

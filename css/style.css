@@ -3,12 +3,27 @@
 @import "normalize.css";
 
 html {
+	color-scheme: light;
 	overflow-y: scroll;
 	scroll-behavior: smooth;
 }
 
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--page-background: #141c23;
+	--pattern-line: #20323c;
+	--pattern-diagonal: #233540;
+	--text-color: #e7eef6;
+	--link-color: #b3cdff;
+	--link-hover-color: #d9e7ff;
+	--muted-link-color: #b5dfdc;
+	--muted-link-hover-color: #e0faf6;
+	--sidebar-background: #1d3137;
+	--sidebar-pattern: #21383e;
+}
+
 body {
-	color: #333;
+	color: var(--text-color, #333);
 	font-size: 16px;
 	font-family: "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "メイリオ", Meiryo, sans-serif;
 	line-height: 1.5;
@@ -23,43 +38,44 @@ body {
         #ffffff 20px
     ); */
 
-	background: 
-    conic-gradient(from 90deg at 1px 1px, #0000 25%, #b0e0e6 0%) -0.5px -0.5px/ 1.5em 1.5em, 
-    linear-gradient(45deg, #0000 calc(50% - 0.5px), #b0e0e6 0 calc(50% + 0.5px), #0000 0) 0 0/ 2em 2em,
-    linear-gradient(-45deg, #0000 calc(50% - 0.5px), #8faedb 0 calc(50% + 0.5px), #0000 0) 0 0/ 2em 2em;
+	background:
+    conic-gradient(from 90deg at 1px 1px, #0000 25%, var(--pattern-line, #b0e0e6) 0%) -0.5px -0.5px/ 1.5em 1.5em,
+    linear-gradient(45deg, #0000 calc(50% - 0.5px), var(--pattern-line, #b0e0e6) 0 calc(50% + 0.5px), #0000 0) 0 0/ 2em 2em,
+    linear-gradient(-45deg, #0000 calc(50% - 0.5px), var(--pattern-diagonal, #8faedb) 0 calc(50% + 0.5px), #0000 0) 0 0/ 2em 2em;
+	background-color: var(--page-background, transparent);
 
 	padding-top: 28px; /* header */
 	padding-bottom: 18px; /* footer */
 }
 
 a:link {
-	color: #0129BC;
+	color: var(--link-color, #0129bc);
 }
 
 a:visited {
-	color: #0129BC;
+	color: var(--link-color, #0129bc);
 }
 
 a:active {
-	color: #139DFF;
+	color: var(--link-hover-color, #139dff);
 }
 
 a:hover {
-	color: #139DFF;
+	color: var(--link-hover-color, #139dff);
 	text-decoration: underline;
 }
 
 a.usume-link:link {
-	color: #214f4f;
+	color: var(--muted-link-color, #214f4f);
 }
 a.usume-link:visited {
-	color: #214f4f;
+	color: var(--muted-link-color, #214f4f);
 }
 a.usume-link:active {
-	color: #338c8c;
+	color: var(--muted-link-hover-color, #338c8c);
 }
 a.usume-link:hover {
-	color: #338c8c;
+	color: var(--muted-link-hover-color, #338c8c);
 	text-decoration: underline;
 }
 
@@ -242,12 +258,12 @@ a {
 	width: 173px;
 	padding: 5px 0px 30px 0px;
 	box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-	background-color: #ccffff;
-	background-image:  
-	linear-gradient(135deg, #ccffff 25%, transparent 25%), 
-	linear-gradient(225deg, #ccffff 25%, transparent 25%), 
-	linear-gradient(45deg, #ccffff 25%, transparent 25%), 
-	linear-gradient(315deg, #ccffff 25%, #b3ffff 25%);
+	background-color: var(--sidebar-background, #ccffff);
+	background-image:
+	linear-gradient(135deg, var(--sidebar-background, #ccffff) 25%, transparent 25%),
+	linear-gradient(225deg, var(--sidebar-background, #ccffff) 25%, transparent 25%),
+	linear-gradient(45deg, var(--sidebar-background, #ccffff) 25%, transparent 25%),
+	linear-gradient(315deg, var(--sidebar-background, #ccffff) 25%, var(--sidebar-pattern, #b3ffff) 25%);
 	background-position: 20px 0, 20px 0, 0 0, 0 0;
 	background-size: 40px 40px;
 	background-repeat: repeat;
@@ -440,9 +456,53 @@ header {
 }
 
 p.pheader {
+	display: flex;
+	align-items: center;
+	gap: 10px;
 	margin-top: 0;
+	margin-left: 13px;
 	padding: 0;
-	text-indent: 0.7em;
+	text-indent: 0;
+}
+
+.language-switch {
+	margin-left: auto;
+}
+
+.language-switch a {
+	font-size: 16px;
+}
+
+.theme-toggle:not([hidden]) {
+	display: inline-grid;
+	place-items: center;
+	width: 28px;
+	height: 26px;
+	padding: 0;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font: 20px/1 system-ui, sans-serif;
+	cursor: pointer;
+}
+
+.theme-toggle:hover {
+	background-color: #ffffff38;
+}
+
+.theme-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -3px;
+}
+
+.theme-toggle-sun,
+:root[data-theme="dark"] .theme-toggle-moon {
+	display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle-sun {
+	display: inline;
 }
 
 body.comment {
@@ -557,4 +617,68 @@ a.paper-button:hover {
 	margin-right: 15px;    
 	
 	margin: 0px 0px 0px 20px;
+}
+
+:root[data-theme="dark"] header,
+:root[data-theme="dark"] footer {
+	background-color: #223a40;
+	border-color: #426468;
+}
+
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h5 {
+	background: linear-gradient(135deg, #274639, #213b34);
+	border-color: #4b7864;
+}
+
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4 {
+	background: linear-gradient(135deg, #333d5e, #293450);
+	border-color: #566894;
+}
+
+:root[data-theme="dark"] .naiyou,
+:root[data-theme="dark"] .naiyou-top,
+:root[data-theme="dark"] img.photo {
+	background-color: #1c2630;
+	border-color: #465867;
+}
+
+:root[data-theme="dark"] .side,
+:root[data-theme="dark"] .psideul {
+	border-color: #426468;
+}
+
+:root[data-theme="dark"] p.underline {
+	border-color: #4b7864;
+}
+
+:root[data-theme="dark"] .color-box {
+	background-color: #274639;
+	border-color: #4b7864;
+}
+
+:root[data-theme="dark"] .box6,
+:root[data-theme="dark"] .openbox label {
+	background-color: #392d20;
+	border-color: #9a7445;
+}
+
+:root[data-theme="dark"] .openbox label:hover {
+	background-color: #503c29;
+}
+
+:root[data-theme="dark"] a.link-button {
+	background-color: #3c4d15;
+	border-color: #738c36;
+}
+
+:root[data-theme="dark"] a.slides-button {
+	background-color: #1a4356;
+	border-color: #4e849b;
+}
+
+:root[data-theme="dark"] a.paper-button {
+	background-color: #1e4938;
+	border-color: #528e73;
 }
