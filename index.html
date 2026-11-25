@@ -274,7 +274,7 @@ I have an interest in the design and analysis of algorithms in theoretical compu
 <!-- <p>Coming soon.</p> -->
  <ol reversed>
     <li>
-    <strong>Faster graphic matroid parity: Breaking the $nm$ time complexity barrier</strong> <a href="https://arxiv.org/abs/2611.02287" class="paper-button">arXiv</a> <br />
+    <strong>Faster Graphic Matroid Parity: Breaking the $nm$ Time Complexity Barrier</strong> <a href="https://arxiv.org/abs/2611.02287" class="paper-button">arXiv</a> <br />
     Tatsuya Terao <br />
     <div class="openbox">
         <label for="graphicmatroidparity"><i class="bi bi-chevron-expand"></i> Abstract</label>
@@ -299,6 +299,21 @@ I have an interest in the design and analysis of algorithms in theoretical compu
                 We study fast approximation algorithms for weighted matroid intersection in the rank-oracle and independence-oracle models. Given two matroids on a common ground set of size $n$ and nonnegative element weights, we present deterministic algorithms that compute a $(1-\varepsilon)$-approximate maximum-weight common independent set. Our rank-oracle algorithm uses $O(n\log n/\varepsilon)$ queries, matching the best known query bound for the unweighted problem. Our independence-oracle algorithm uses $O(n\log r\,(\varepsilon^{-1}\log r+\varepsilon^{-2}))$ queries, where $r$ is the maximum cardinality of a common independent set. It gives the first deterministic $(1-\varepsilon)$-approximation algorithm for weighted matroid intersection with query complexity nearly linear in $n$ and polynomial in $1/\varepsilon$. As a further application, we obtain a semi-streaming algorithm for weighted matroid intersection. <br />
 
                 Our algorithms are based on an auction framework inspired by the connection between stable matching and auction algorithms for bipartite matching, as well as by Fleiner's matroidal generalization of the Gale--Shapley algorithm. They handle weighted matroid intersection directly, without any reduction to the unweighted problem, and are considerably simpler than previous approaches.
+            </div>
+        </span>
+    </div>
+    </li>
+    <li>
+    <strong>A Simple Optimal Algorithm for Directed Multi-Failure Replacement Paths</strong> <i class="bi bi-robot"></i> <a href="https://arxiv.org/abs/2611.29061" class="paper-button">arXiv</a> <br />
+    <a href="https://scholar.google.com/citations?user=fUTYuMkAAAAJ&amp;hl=en">Kaito Harada</a> ⓡ Tatsuya Terao <br />
+    <div class="openbox">
+        <label for="multifailurerp"><i class="bi bi-chevron-expand"></i> Abstract</label>
+        <input id="multifailurerp" class="inputcss" type="checkbox" />
+        <span class="boxshow">
+            <div class="box6">
+                Given a graph $G = (V, E)$ and two vertices $s, t \in V$, the $f$-fault replacement paths ($f$-FRP) problem asks to compute, for every set $F$ of at most $f$ edges, the distance from $s$ to $t$ in $G \setminus F$. <br />
+
+                In this paper, we present a $3$-FRP algorithm in deterministic $O(n^3 \log n)$ time for directed weighted graphs. We also present a deterministic $O(n^4)$ time algorithm for $4$-FRP in directed weighted graphs, which implies a deterministic $O(n^f)$ time algorithm for $f$-FRP for every $f \ge 4$. Since the output size of $f$-FRP can be $\Theta(n^f)$, our algorithms are optimal for every $f \ge 4$ and nearly optimal for $f = 3$. Our algorithms also extend to the single-source and all-pairs settings with $f-1$ and $f-2$ failures, respectively, with the same time complexity as $f$-FRP. Moreover, our algorithms are remarkably simple.
             </div>
         </span>
     </div>
