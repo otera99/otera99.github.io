@@ -602,6 +602,15 @@ a.paper-button:hover {
 	text-decoration: underline;
 }
 
+a.lean-button {
+	background-color: #8655d9;
+	border-color: #6942b7;
+}
+
+a.lean-button:hover {
+	background-color: #6942b7;
+}
+
 .openbox label:hover {
 	background: #e4cca3;
 }
@@ -681,4 +690,13 @@ a.paper-button:hover {
 :root[data-theme="dark"] a.paper-button {
 	background-color: #1e4938;
 	border-color: #528e73;
+}
+
+:root[data-theme="dark"] a.lean-button {
+	background-color: #403061;
+	border-color: #9074ba;
+}
+
+:root[data-theme="dark"] a.lean-button:hover {
+	background-color: #543e7e;
 }
