@@ -270,6 +270,29 @@ I have an interest in the design and analysis of algorithms in theoretical compu
     </li>
 </ol>
 
+<section id="review-ai">
+<h5>Refereed Papers (Main Ideas Proposed by AI)</h5>
+
+<ol reversed>
+    <li>
+        <strong>Nearly-Linear Query Algorithm for Submodular Maximization subject to a Matroid Constraint</strong> <i class="bi bi-robot"></i> <a href="https://arxiv.org/abs/2611.05021" class="paper-button">arXiv</a> <br />
+        Tatsuya Terao <br />
+        To appear in the proceedings of the 44th International Symposium on Theoretical Aspects of Computer Science (<strong>STACS 2027</strong>) <br />
+        <div class="openbox">
+            <label for="nlsubmat"><i class="bi bi-chevron-expand"></i> Abstract</label>
+            <input id="nlsubmat" class="inputcss" type="checkbox" />
+            <span class="boxshow">
+                <div class="box6">
+                    We consider monotone submodular maximization subject to a matroid constraint. The seminal continuous greedy algorithm of Calinescu, Chekuri, Pál, and Vondrák [SICOMP'11] achieves the tight approximation of $(1-1/e)$. Since then, a line of works by Badanidiyuru and Vondrák [SODA'14], Buchbinder, Feldman, and Schwartz [SODA'15 &amp; MOR'17], Kobayashi and Terao [ICALP'24], Buchbinder and Feldman [FOCS'24 &amp; SICOMP'25], and Buchbinder and Feldman [STOC'25] has developed efficient $(1-1/e-\varepsilon)$-approximation algorithms for this problem. <br />
+
+                    We present a combinatorial randomized $(1-1/e-\varepsilon)$-approximation algorithm that requires $\tilde{O}_{\varepsilon}(n)$ independence-oracle and value-oracle queries, where $n$ is the number of elements in the matroid. This is the first $(1-1/e-\varepsilon)$-approximation algorithm with both independence-oracle and value-oracle query complexities nearly-linear in $n$ and polynomial in $1/\varepsilon$. To achieve this, we develop a new local search algorithm, which we call <em>protected local search</em>, based on the potential function of Buchbinder and Feldman [FOCS'24 &amp; SICOMP'25].
+                </div>
+            </span>
+        </div>
+    </li>
+</ol>
+</section>
+
 <h5>Manuscripts</h5>
 <!-- <p>Coming soon.</p> -->
  <ol reversed>
@@ -329,21 +352,6 @@ I have an interest in the design and analysis of algorithms in theoretical compu
                 Given a graph $G = (V, E)$ and two vertices $s, t \in V$, the $f$-fault replacement paths ($f$-FRP) problem asks to compute, for every set $F$ of at most $f$ edges, the distance from $s$ to $t$ in $G \setminus F$. <br />
 
                 In this paper, we present a $3$-FRP algorithm in deterministic $O(n^3 \log n)$ time for directed weighted graphs. We also present a deterministic $O(n^4)$ time algorithm for $4$-FRP in directed weighted graphs, which implies a deterministic $O(n^f)$ time algorithm for $f$-FRP for every $f \ge 4$. Since the output size of $f$-FRP can be $\Theta(n^f)$, our algorithms are optimal for every $f \ge 4$ and nearly optimal for $f = 3$. Our algorithms also extend to the single-source and all-pairs settings with $f-1$ and $f-2$ failures, respectively, with the same time complexity as $f$-FRP. Moreover, our algorithms are remarkably simple.
-            </div>
-        </span>
-    </div>
-    </li>
-    <li>
-    <strong>Nearly-Linear Query Algorithm for Submodular Maximization subject to a Matroid Constraint</strong> <i class="bi bi-robot"></i> <a href="https://arxiv.org/abs/2611.05021" class="paper-button">arXiv</a> <br />
-    Tatsuya Terao <br />
-    <div class="openbox">
-        <label for="nlsubmat"><i class="bi bi-chevron-expand"></i> Abstract</label>
-        <input id="nlsubmat" class="inputcss" type="checkbox" />
-        <span class="boxshow">
-            <div class="box6">
-                We consider monotone submodular maximization subject to a matroid constraint. The seminal continuous greedy algorithm of Calinescu, Chekuri, Pál, and Vondrák [SICOMP'11] achieves the tight approximation of $(1-1/e)$. Since then, a line of works by Badanidiyuru and Vondrák [SODA'14], Buchbinder, Feldman, and Schwartz [SODA'15 &amp; MOR'17], Kobayashi and Terao [ICALP'24], Buchbinder and Feldman [FOCS'24 &amp; SICOMP'25], and Buchbinder and Feldman [STOC'25] has developed efficient $(1-1/e-\varepsilon)$-approximation algorithms for this problem. <br />
-
-                We present a combinatorial randomized $(1-1/e-\varepsilon)$-approximation algorithm that requires $\tilde{O}_{\varepsilon}(n)$ independence-oracle and value-oracle queries, where $n$ is the number of elements in the matroid. This is the first $(1-1/e-\varepsilon)$-approximation algorithm with both independence-oracle and value-oracle query complexities nearly-linear in $n$ and polynomial in $1/\varepsilon$. To achieve this, we develop a new local search algorithm, which we call <em>protected local search</em>, based on the potential function of Buchbinder and Feldman [FOCS'24 &amp; SICOMP'25].
             </div>
         </span>
     </div>
