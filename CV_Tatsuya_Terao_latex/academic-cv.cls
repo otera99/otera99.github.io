@@ -58,13 +58,17 @@
 \defaultfontfeatures{Ligatures=TeX}
 % Needed to manage math fonts
 \RequirePackage{unicode-math}
-% Load the bundled fonts without requiring a system-wide installation.
+% Location of the bundled Roboto fonts
 \newcommand*{\fontdir}[1][fonts/]{\def\@fontdir{#1}}
 \fontdir
-\defaultfontfeatures[FontAwesome]{Path=\@fontdir,Extension=.ttf}
-% Needed to use icons from font-awesome
-% (https://github.com/posquit0/latex-fontawesome)
-\RequirePackage{fontawesome}
+% Contact and publication icons
+\RequirePackage{fontawesome5}
+% Give icons a readable equivalent when text is copied from the XeLaTeX PDF.
+\newcommand*{\cvIcon}[2]{%
+  \ifxetex\special{pdf:literal direct /Span << /ActualText (#1) >> BDC}\fi
+  #2%
+  \ifxetex\special{pdf:literal direct EMC}\fi
+}
 \RequirePackage[default,opentype]{sourcesanspro}
 % Needed for the photo ID
 \RequirePackage[skins]{tcolorbox}
@@ -378,13 +382,13 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{mailto:\@email}{\faEnvelope\acvHeaderIconSep\@email}%
+          \href{mailto:\@email}{\cvIcon{Email:}{\faEnvelope}\acvHeaderIconSep\@email}%
         }%
       \ifthenelse{\isundefined{\@homepage}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{http://\@homepage}{\faHome\acvHeaderIconSep\@homepage}%
+          \href{http://\@homepage}{\cvIcon{Website:}{\faHome}\acvHeaderIconSep\@homepage}%
         }%
       \ifthenelse{\isundefined{\@github}}%
         {}%
@@ -408,7 +412,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.linkedin.com/in/\@linkedin}{\faLinkedinSquare\acvHeaderIconSep\@linkedin}%
+          \href{https://www.linkedin.com/in/\@linkedin}{\faLinkedin\acvHeaderIconSep\@linkedin}%
         }%
       \ifthenelse{\isundefined{\@twitter}}%
         {}%
@@ -583,6 +587,7 @@
     \vspace{-2mm}
     \paragraphstyle
     \begin{enumerate}[leftmargin=*]
+    \interlinepenalty=10000 % Allow page breaks only between publications.
 }{%
     \end{enumerate}
     \par
