@@ -321,33 +321,69 @@ ul.no-bullet {
 	text-align: right; 
 }
 
-img.photo {
-    max-width: 350px; 
-    max-height: 350px; 
-	float: right;
-	/* margin: 1%; */
-	background-color: white; 
-    padding: 1%;
-	border: 2px solid gray; 
-	border-radius: 8px; 
-	margin-right: 15px;
-
-	margin-bottom: 7px;
+.profile h2 {
+	margin-bottom: 1.8rem;
 }
 
-@media only screen and (max-width: 1100px) {
-    img.photo {
-        display: none !important;
-    }
+.profile .photo {
+	display: none;
 }
 
 .naiyou-top {
 	display: inline-block;
+	font-size: large;
 	border: 2px solid gray;
 	padding: 1% 2% 1% 1%;
 	background-color: white; 
 	margin: 0% 2% 0% 2%;
 	border-radius: 20px; 
+}
+
+@media (min-width: 1101px) {
+	.profile {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto 1fr;
+		gap: 12px;
+		margin: 0 5px 0 8px;
+	}
+
+	.profile .photo {
+		display: block;
+		grid-column: 2;
+		grid-row: 1 / 3;
+		align-self: center;
+		width: 350px;
+		height: auto;
+		padding: 10px;
+		background-color: white;
+		border: 2px solid gray;
+		border-radius: 8px;
+	}
+
+	.profile h2,
+	.profile .naiyou-top {
+		margin: 0;
+	}
+
+	.profile .naiyou-top {
+		padding: 10px 30px;
+		align-content: center;
+	}
+
+	.profile p {
+		margin-inline: 0;
+		text-indent: 0;
+	}
+
+	.profile-email {
+		display: flex;
+		gap: 0.3em;
+	}
+
+	.profile-email span span {
+		white-space: nowrap;
+	}
 }
 
 .naiyou {
@@ -385,13 +421,6 @@ footer {
 
 p.underline {
     border-bottom: dashed 2px green;
-}
-
-@media only screen and (min-width: 1101px) {
-    h2.withphoto {
-		/* display: inline-block; */
-		max-width: calc(100% - 115px - 360px);
-	}
 }
 
 @media only screen and (max-width: 480px) {
