@@ -250,9 +250,12 @@
 % Usage: \mobile{<mobile number>}
 \newcommand*{\mobile}[1]{\def\@mobile{#1}}
 
-% Defines writer's email (optional)
-% Usage: \email{<email adress>}
-\newcommand*{\email}[1]{\def\@email{#1}}
+% Use one \email{...} per address, in display order.
+\newcommand*{\@emails}{}
+\newcommand*{\email}[1]{%
+  \ifdefempty{\@emails}{}{\appto\@emails{,\space}}%
+  \appto\@emails{\href{mailto:#1}{#1}}%
+}
 
 % Defines writer's homepage (optional)
 % Usage: \homepage{<url>}
@@ -378,12 +381,10 @@
           \faMobile\acvHeaderIconSep\@mobile%
           \setbool{isstart}{false}%
         }%
-      \ifthenelse{\isundefined{\@email}}%
-        {}%
-        {%
-          \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{mailto:\@email}{\cvIcon{Email:}{\faEnvelope}\acvHeaderIconSep\@email}%
-        }%
+      \ifdefempty{\@emails}{}{%
+        \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
+        \cvIcon{Email:}{\faEnvelope}\acvHeaderIconSep\@emails%
+      }%
       \ifthenelse{\isundefined{\@homepage}}%
         {}%
         {%
